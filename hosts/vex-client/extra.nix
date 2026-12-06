@@ -24,7 +24,4 @@
   users.users.root.openssh.authorizedKeys.keys = import ../../users/craig/keys.nix;
 
   age.secrets.tailscale-key.file = ../../secrets/tailscale-key.age;
-
-  # Loop test: deployed by push, removed by `just rollback`.
-  environment.etc."vex-loop".text = "deployed by push\n";
 }
