@@ -1,19 +1,34 @@
-# agenix: who can decrypt each secret. Host keys were generated before
-# install and placed on each machine by nixos-anywhere (--extra-files).
+# agenix rules: who can decrypt each secret. Generated from the repo, so it
+# needs no editing when machines come and go:
+#   - admins (admins.nix) can decrypt everything;
+#   - hosts/<name>/host-key.pub (written by `just new-host`) makes <name> a
+#     recipient of the secrets it needs;
+#   - hosts/<name>.age holds that machine's private host key, for admins only
+#     (`just install` puts it on the machine).
 let
-  craig = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOrDtLXrygEh0uessk5PifLw+t6SDKJz08w6u9iQxMpo";
+  admins = import ./admins.nix;
 
-  vex-server = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDDD5/zXtYsgVXYi1X+MlNZDmTpi5uukja/ThNo3i0LQ";
-  vex-client = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIECmz5lx3TGsbhPmJKli8xFD27Frsl4JyEQxjo4C6f+r";
-  all = [
-    vex-server
-    vex-client
-  ];
+  hostsDir = ../hosts;
+  hasKey = name: builtins.pathExists (hostsDir + "/${name}/host-key.pub");
+  hosts = builtins.filter hasKey (builtins.attrNames (builtins.readDir hostsDir));
+  keyOf =
+    name:
+    builtins.replaceStrings [ "\n" ] [ "" ] (builtins.readFile (hostsDir + "/${name}/host-key.pub"));
+  modulesOf =
+    name: (builtins.fromJSON (builtins.readFile (hostsDir + "/${name}/vex.json"))).modules or { };
+  keysWhere = pred: map keyOf (builtins.filter pred hosts);
+
+  everyHost = keysWhere (_: true);
+  # Machines running the fleet server (the "server" module).
+  servers = keysWhere (name: modulesOf name ? server);
 in
 {
-  "cache-key.age".publicKeys = [
-    craig
-    vex-server
-  ];
-  "tailscale-key.age".publicKeys = [ craig ] ++ all;
+  "cache-key.age".publicKeys = admins ++ servers;
+  "tailscale-key.age".publicKeys = admins ++ everyHost;
 }
+// builtins.listToAttrs (
+  map (name: {
+    name = "hosts/${name}.age";
+    value.publicKeys = admins;
+  }) hosts
+)

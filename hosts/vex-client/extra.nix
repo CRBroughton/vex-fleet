@@ -1,5 +1,7 @@
 # Hand-written Nix for what no Vex module covers. Tools never edit this file.
 {
+  boot.loader.grub.enable = true;
+
   # DigitalOcean gives static addresses (read from the droplet before install).
   networking = {
     usePredictableInterfaceNames = false;

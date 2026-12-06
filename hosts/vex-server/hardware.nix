@@ -1,18 +1,3 @@
-# DigitalOcean droplet: KVM guest, BIOS boot, one virtio disk (see disk.nix).
-{ modulesPath, ... }:
-{
-  imports = [
-    (modulesPath + "/profiles/qemu-guest.nix")
-    ./disk.nix
-  ];
-
-  boot.initrd.availableKernelModules = [
-    "ata_piix"
-    "uhci_hcd"
-    "virtio_pci"
-    "virtio_blk"
-    "virtio_scsi"
-    "sr_mod"
-  ];
-  boot.loader.grub.enable = true;
-}
+# Overwritten by `just install` (nixos-generate-config on the machine).
+# Filesystems come from disk.nix; the bootloader is in extra.nix.
+{ }
