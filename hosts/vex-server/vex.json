@@ -22,7 +22,8 @@
     },
     "agent": {
       "repo": "https://github.com/CRBroughton/vex-fleet.git",
-      "waitForBuild": true
+      "waitForBuild": true,
+      "hubUrl": "http://vex-server:5001"
     }
   }
 }
