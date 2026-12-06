@@ -8,15 +8,6 @@
   "modules": {
     "tailscale": {
       "authKeyFile": "/run/agenix/tailscale-key"
-    },
-    "agent": {
-      "repo": "https://github.com/CRBroughton/vex-fleet.git",
-      "cache": {
-        "url": "http://vex-server:5000",
-        "publicKey": "fleet-cache-1:hxPN51UQ4ymQ13PNR0wBL/DOeZmPnHiTZECSyiw8RP8="
-      },
-      "waitForBuild": true,
-      "hubUrl": "http://vex-server:5001"
     }
   }
 }
