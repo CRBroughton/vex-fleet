@@ -4,6 +4,7 @@
 
   # DigitalOcean gives static addresses (read from the droplet before install).
   networking = {
+    networkmanager.enable = false;
     usePredictableInterfaceNames = false;
     useDHCP = false;
     interfaces.eth0.ipv4.addresses = [
