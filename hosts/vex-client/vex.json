@@ -1,0 +1,22 @@
+{
+  "host": "vex-client",
+  "system": "x86_64-linux",
+  "stateVersion": "25.05",
+  "users": [
+    "craig"
+  ],
+  "modules": {
+    "tailscale": {
+      "authKeyFile": "/run/agenix/tailscale-key"
+    },
+    "agent": {
+      "repo": "https://github.com/CRBroughton/vex-fleet.git",
+      "waitForBuild": true,
+      "hubUrl": "http://vex-server:5001",
+      "cache": {
+        "url": "http://vex-server:5000",
+        "publicKey": "fleet-cache-1:hxPN51UQ4ymQ13PNR0wBL/DOeZmPnHiTZECSyiw8RP8="
+      }
+    }
+  }
+}
