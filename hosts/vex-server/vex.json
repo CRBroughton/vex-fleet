@@ -24,6 +24,7 @@
       "repo": "https://github.com/CRBroughton/vex-fleet.git",
       "waitForBuild": true,
       "hubUrl": "http://vex-server:5001"
-    }
+    },
+    "cli": {}
   }
 }
