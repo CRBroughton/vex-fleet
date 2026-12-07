@@ -363,11 +363,11 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1796735302,
-        "narHash": "sha256-XuISmwTyVEqxI6+AlgAp9oAdc8ZeqMhguw5kwmwqxyo=",
+        "lastModified": 1796737061,
+        "narHash": "sha256-d0FLe1Q3byXU4MXcn3qkt+olTt2GMfH+3S8zNarGJDw=",
         "owner": "CRBroughton",
         "repo": "vex",
-        "rev": "801c6cf3b9adad06f194e105526759a7e6c8418d",
+        "rev": "c9373a6b547601c288d520a1356376996e9a457b",
         "type": "github"
       },
       "original": {
