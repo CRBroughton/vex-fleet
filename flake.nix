@@ -5,13 +5,8 @@
 
   outputs =
     { self, vex, ... }:
-    let
-      host = hostname: vex.osLib.mkHost { inherit self hostname; };
-    in
     {
-      nixosConfigurations = {
-        vex-server = host "vex-server";
-        vex-client = host "vex-client";
-      };
+      # Every hosts/<name>/vex.json is a machine: vex join adds one.
+      nixosConfigurations = vex.osLib.mkFleet { inherit self; };
     };
 }
