@@ -1,5 +1,9 @@
 {
   "modules": {
-    "git": { "userName": "CRBroughton", "userEmail": "crbroughton@posteo.uk" }
+    "git": {
+      "userName": "CRBroughton",
+      "userEmail": "crbroughton@posteo.uk"
+    },
+    "neovim": {}
   }
 }
