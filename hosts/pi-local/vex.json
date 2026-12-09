@@ -19,7 +19,7 @@
       }
     },
     "raspberry-pi": {
-      "board": "4"
+      "board": "3"
     }
   }
 }
