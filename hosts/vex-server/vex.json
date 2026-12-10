@@ -9,21 +9,14 @@
     "tailscale": {
       "authKeyFile": "/run/agenix/tailscale-key"
     },
-    "server": {
-      "cache": {
-        "signKeyFile": "/run/agenix/cache-key"
-      },
-      "builder": {
-        "enable": true,
-        "repo": "git@github.com:CRBroughton/vex-fleet.git",
-        "sshDeployKeyFile": "/run/agenix/builder-key",
-        "publish": true
-      }
-    },
     "agent": {
       "repo": "https://github.com/CRBroughton/vex-fleet.git",
       "waitForBuild": true,
-      "hubUrl": "http://vex-server:5001"
+      "hubUrl": "http://vex-server-migration:5001",
+      "cache": {
+        "url": "http://vex-server-migration:5000",
+        "publicKey": "fleet-cache-1:hxPN51UQ4ymQ13PNR0wBL/DOeZmPnHiTZECSyiw8RP8="
+      }
     },
     "cli": {}
   }
