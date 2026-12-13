@@ -1,5 +1,20 @@
 # My fleet
 
+> [!WARNING]
+> **TODO: give pi-local's backups their own Google Drive client ID.**
+> `secrets/rclone-config.age` uses rclone's shared client ID, which rclone
+> is retiring during 2026; backups to Google Drive stop when it goes.
+>
+> 1. [Google Cloud console](https://console.cloud.google.com): new project,
+>    enable the **Google Drive API**.
+> 2. OAuth consent screen: External, add yourself as a test user, then
+>    **Publish app** (in testing, the sign-in expires every 7 days;
+>    `drive.file` needs no review).
+> 3. Credentials: OAuth client ID, type **Desktop app**.
+> 4. `nix shell nixpkgs#rclone -c rclone --config ~/rclone-gdrive.conf config create gdrive drive scope=drive.file client_id=<id> client_secret=<secret>`
+> 5. Encrypt it over `secrets/rclone-config.age` (as before), push, delete
+>    `~/rclone-gdrive.conf`. Existing backups stay readable.
+
 Every machine in one repo. The fleet server builds each machine on every push and serves the results from a signed binary cache. Every machine (the server included) runs the Vex agent, which pulls this repo and switches to its own configuration. Rollback is `git revert`.
 
 ```
