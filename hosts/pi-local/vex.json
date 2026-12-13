@@ -23,6 +23,14 @@
     },
     "calendar": {
       "usersFile": "/run/agenix/calendar-users"
+    },
+    "backups": {
+      "repository": "rclone:gdrive:vex-backups/pi-local",
+      "passwordFile": "/run/agenix/restic-password",
+      "rcloneConfigFile": "/run/agenix/rclone-config",
+      "paths": [
+        "/var/lib/radicale/collections"
+      ]
     }
   }
 }
