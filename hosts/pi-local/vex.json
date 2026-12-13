@@ -20,6 +20,9 @@
     },
     "raspberry-pi": {
       "board": "3"
+    },
+    "calendar": {
+      "usersFile": "/run/agenix/calendar-users"
     }
   }
 }

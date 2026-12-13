@@ -27,6 +27,8 @@ in
   # Deploy key with write access: the builder pushes built/<host> branches.
   "builder-key.age".publicKeys = admins ++ servers;
   "tailscale-key.age".publicKeys = admins ++ everyHost;
+  # Who may sign in to the calendar (htpasswd), on machines running it.
+  "calendar-users.age".publicKeys = admins ++ keysWhere (name: modulesOf name ? calendar);
 }
 // builtins.listToAttrs (
   map (name: {
