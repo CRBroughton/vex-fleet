@@ -29,6 +29,9 @@ in
   "tailscale-key.age".publicKeys = admins ++ everyHost;
   # Who may sign in to the calendar (htpasswd), on machines running it.
   "calendar-users.age".publicKeys = admins ++ keysWhere (name: modulesOf name ? calendar);
+  # Backups: the repositories' password, and where they go (rclone).
+  "restic-password.age".publicKeys = admins ++ keysWhere (name: modulesOf name ? backups);
+  "rclone-config.age".publicKeys = admins ++ keysWhere (name: modulesOf name ? backups);
 }
 // builtins.listToAttrs (
   map (name: {
